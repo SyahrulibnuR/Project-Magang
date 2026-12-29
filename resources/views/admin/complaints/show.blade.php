@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -241,6 +240,10 @@
     </section>
 
 
+    {{-- LAMPIRAN BUKTI DARI PELANGGAN --}}
+    @include('admin.complaints.partials.lampiran', ['pengaduan' => $complaint])
+
+
     <section class="card">
 
         <h3><i class="fa-solid fa-reply"></i> Tanggapan Administrator</h3>
@@ -249,7 +252,7 @@
               action="{{ route('admin.complaints.update', $complaint->id) }}">
 
             @csrf
-            @method('PATCH')
+            @method('PUT')
 
             <div class="form-group">
                 <label for="status">Status Pengaduan</label>

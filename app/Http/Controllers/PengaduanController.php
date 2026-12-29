@@ -2,12 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lampiran;
 use App\Models\Pengaduan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class PengaduanController extends Controller
 {
+    // Batas ukuran per jenis file (dalam KB)
+    private const BATAS = [
+        'jpg' => 5120, 'jpeg' => 5120, 'png' => 5120,
+        'pdf' => 10240, 'docx' => 10240,
+        'mp4' => 51200,
+    ];
+
     // Menampilkan form pengaduan
     public function create()
     {
@@ -21,20 +32,52 @@ class PengaduanController extends Controller
             'title' => 'required|string|max:255',
             'category' => 'required|in:Berlangganan E-Paper,Pembayaran,Akses Akun,Layanan,Lainnya',
             'description' => 'required|string|min:10|max:5000',
+            'lampiran' => 'nullable|array|max:5',
+            'lampiran.*' => 'file|mimes:jpg,jpeg,png,pdf,docx,mp4|max:51200',
+        ], [
+            'lampiran.max' => 'Maksimal 5 file lampiran.',
+            'lampiran.*.mimes' => 'Format file harus JPG, PNG, PDF, DOCX, atau MP4.',
+            'lampiran.*.max' => 'Ukuran file terlalu besar.',
         ]);
+
+        // Cek batas ukuran sesuai jenis file
+        foreach ($request->file('lampiran', []) as $i => $file) {
+            $ext = strtolower($file->getClientOriginalExtension());
+            $batasKb = self::BATAS[$ext] ?? 0;
+
+            if ($file->getSize() > $batasKb * 1024) {
+                throw ValidationException::withMessages([
+                    "lampiran.$i" => $file->getClientOriginalName()
+                        . ' melebihi batas ' . ($batasKb / 1024) . ' MB.',
+                ]);
+            }
+        }
 
         do {
             $ticketNumber = 'SMC-' . now()->format('Ymd') . '-' . strtoupper(Str::random(6));
         } while (Pengaduan::where('ticket_number', $ticketNumber)->exists());
 
-        Pengaduan::create([
-            'ticket_number' => $ticketNumber,
-            'user_id' => auth()->id(),
-            'title' => $validated['title'],
-            'category' => $validated['category'],
-            'description' => $validated['description'],
-            'status' => 'Baru',
-        ]);
+        DB::transaction(function () use ($request, $validated, $ticketNumber) {
+            $pengaduan = Pengaduan::create([
+                'ticket_number' => $ticketNumber,
+                'user_id' => auth()->id(),
+                'title' => $validated['title'],
+                'category' => $validated['category'],
+                'description' => $validated['description'],
+                'status' => 'Baru',
+            ]);
+
+            foreach ($request->file('lampiran', []) as $file) {
+                $path = $file->store("lampiran/{$pengaduan->id}", 'local');
+
+                $pengaduan->lampiran()->create([
+                    'nama_asli' => $file->getClientOriginalName(),
+                    'path_file' => $path,
+                    'tipe_mime' => $file->getMimeType(),
+                    'ukuran' => $file->getSize(),
+                ]);
+            }
+        });
 
         return redirect()
             ->route('pengaduan.create')
@@ -50,7 +93,8 @@ class PengaduanController extends Controller
         $sudahMencari = $request->has('kode_pengaduan');
 
         if ($sudahMencari && $kode !== '') {
-            $pengaduan = Pengaduan::where('ticket_number', $kode)
+            $pengaduan = Pengaduan::with('lampiran')
+                ->where('ticket_number', $kode)
                 ->where('user_id', auth()->id())
                 ->first();
         }
@@ -60,5 +104,24 @@ class PengaduanController extends Controller
             'pengaduan',
             'sudahMencari'
         ));
+    }
+
+    // Menampilkan / mengunduh lampiran (hanya pemilik atau petugas)
+    public function lampiran(Lampiran $lampiran)
+    {
+        $user = auth()->user();
+
+        $boleh = $lampiran->pengaduan->user_id === $user->id
+            || in_array($user->role ?? null, ['admin', 'petugas']);
+
+        abort_unless($boleh, 403);
+
+        $disk = Storage::disk('local');
+        abort_unless($disk->exists($lampiran->path_file), 404);
+
+        return response()->file($disk->path($lampiran->path_file), [
+            'Content-Type' => $lampiran->tipe_mime,
+            'Content-Disposition' => 'inline; filename="' . addslashes($lampiran->nama_asli) . '"',
+        ]);
     }
 }

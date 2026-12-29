@@ -39,4 +39,8 @@ class Pengaduan extends Model
     {
         return $this->belongsTo(User::class, 'responded_by');
     }
+    public function lampiran()
+{
+    return $this->hasMany(Lampiran::class);
+}
 }

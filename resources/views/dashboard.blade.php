@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
+        :root { --sm-blue: #155bc9; }
         *{margin:0;padding:0;box-sizing:border-box;}
         body{font-family:'Inter',sans-serif;background:#f6f7f9;color:#172033;}
         a{text-decoration:none;color:inherit;}
@@ -32,12 +32,12 @@
         .brand{display:flex;align-items:center;gap:12px;}
         .brand-logo{
             width:48px;height:48px;border-radius:13px;
-            background:#bd171d;color:white;
+            background:var(--sm-blue);color:white;
             display:flex;align-items:center;justify-content:center;
             font-size:19px;font-weight:800;
-            box-shadow:0 4px 10px rgba(189,23,29,.2);
+            box-shadow:0 4px 10px rgba(21,91,201,.2);
         }
-        .brand-name h2{color:#bd171d;font-size:18px;font-weight:800;}
+        .brand-name h2{color:var(--sm-blue);font-size:18px;font-weight:800;}
         .brand-name span{color:#9299a6;font-size:12px;}
 
         .nav-menu{display:flex;align-items:center;gap:22px;}
@@ -45,28 +45,28 @@
             font-size:13px;font-weight:600;
             color:#3d4656;transition:.2s;
         }
-        .nav-menu > a:hover,.nav-menu > a.active{color:#bd171d;}
+        .nav-menu > a:hover,.nav-menu > a.active{color:var(--sm-blue);}
 
         .nav-actions{display:flex;align-items:center;gap:12px;}
         .user-info{display:flex;align-items:center;gap:9px;margin-right:5px;}
         .avatar{
             width:38px;height:38px;border-radius:50%;
-            background:#fde7e8;color:#bd171d;
+            background:#e2eeff;color:var(--sm-blue);
             display:flex;justify-content:center;align-items:center;
             font-weight:800;
         }
         .user-info span{font-size:13px;font-weight:600;}
 
         .btn-logout{
-            border:none;background:#bd171d;color:white;
+            border:none;background:var(--sm-blue);color:white;
             padding:12px 18px;border-radius:8px;
             font-weight:700;cursor:pointer;
         }
-        .btn-logout:hover,.btn-main:hover{background:#9f1117;}
+        .btn-logout:hover,.btn-main:hover{background:#12429d;}
 
         .mobile-toggle{
             display:none;background:none;border:none;
-            font-size:23px;color:#bd171d;cursor:pointer;
+            font-size:23px;color:var(--sm-blue);cursor:pointer;
         }
 
         /* NOTIFIKASI LONCENG */
@@ -82,7 +82,7 @@
             height:42px;
             border:1px solid #eee;
             background:white;
-            color:#bd171d;
+            color:var(--sm-blue);
             border-radius:10px;
             font-size:19px;
             cursor:pointer;
@@ -92,7 +92,7 @@
             transition:.2s;
         }
 
-        .notification-button:hover{background:#fde7e8;}
+        .notification-button:hover{background:#e2eeff;}
 
         .notification-badge{
             position:absolute;
@@ -139,7 +139,7 @@
 
         .notification-header h3{font-size:15px;font-weight:800;}
         .notification-header span{
-            font-size:11px;color:#bd171d;font-weight:700;
+            font-size:11px;color:var(--sm-blue);font-weight:700;
         }
 
         .notification-list{max-height:380px;overflow-y:auto;}
@@ -150,7 +150,7 @@
             background:white;
         }
 
-        .notification-item.unread{background:#fff8f8;}
+        .notification-item.unread{background:#f2f7ff;}
         .notification-item:last-child{border-bottom:none;}
 
         .notification-item h4{
@@ -164,7 +164,7 @@
 
         .notification-ticket{
             display:block;font-size:11px;
-            color:#bd171d;font-weight:700;margin-top:8px;
+            color:var(--sm-blue);font-weight:700;margin-top:8px;
         }
 
         .notification-response{
@@ -177,12 +177,12 @@
         .notification-read-form{margin-top:10px;text-align:right;}
 
         .notification-read-button{
-            border:none;background:#bd171d;color:white;
+            border:none;background:var(--sm-blue);color:white;
             padding:7px 11px;border-radius:6px;
             font-size:11px;font-weight:700;cursor:pointer;
         }
 
-        .notification-read-button:hover{background:#9f1117;}
+        .notification-read-button:hover{background:#12429d;}
 
         .notification-empty{
             padding:28px 15px;text-align:center;
@@ -191,7 +191,7 @@
 
         /* HERO */
         .hero{
-            background:linear-gradient(115deg,#bd171d,#9f151b);
+            background:linear-gradient(115deg,var(--sm-blue),#103b91);
             color:white;min-height:385px;
             padding:68px 7.5%;position:relative;overflow:hidden;
         }
@@ -233,13 +233,13 @@
             overflow:hidden;max-width:520px;height:53px;
         }
 
-        .search-box i{color:#bd171d;align-self:center;padding-left:17px;}
+        .search-box i{color:var(--sm-blue);align-self:center;padding-left:17px;}
         .search-box input{
             flex:1;border:none;outline:none;
             padding:0 15px;font-size:14px;min-width:0;
         }
         .search-box button{
-            border:none;background:#921117;color:white;
+            border:none;background:#0b327b;color:white;
             font-weight:700;padding:0 24px;cursor:pointer;
         }
 
@@ -272,7 +272,7 @@
         /* GUIDE */
         .guide-card{
             background:white;border:1px solid #e5e7eb;
-            border-left:5px solid #bd171d;border-radius:15px;
+            border-left:5px solid var(--sm-blue);border-radius:15px;
             min-height:118px;padding:23px 28px;
             display:flex;align-items:center;
             justify-content:space-between;gap:20px;
@@ -282,8 +282,8 @@
 
         .guide-left{display:flex;align-items:center;gap:18px;}
         .guide-icon{
-            width:62px;height:62px;background:#fde7e8;
-            color:#bd171d;display:flex;align-items:center;
+            width:62px;height:62px;background:#e2eeff;
+            color:var(--sm-blue);display:flex;align-items:center;
             justify-content:center;border-radius:15px;font-size:25px;
         }
 
@@ -291,14 +291,14 @@
         .guide-text p{font-size:13px;color:#9299a6;}
 
         .btn-outline{
-            border:1px solid #bd171d;color:#bd171d;
+            border:1px solid var(--sm-blue);color:var(--sm-blue);
             background:white;padding:12px 20px;
             border-radius:8px;font-weight:700;
             display:inline-flex;align-items:center;gap:15px;
             transition:.2s;
         }
 
-        .btn-outline:hover{background:#bd171d;color:white;}
+        .btn-outline:hover{background:var(--sm-blue);color:white;}
 
         /* CONTENT GRID */
         .content-grid{
@@ -316,7 +316,7 @@
             display:flex;align-items:center;gap:10px;margin-bottom:5px;
         }
 
-        .section-heading i{color:#bd171d;font-size:17px;}
+        .section-heading i{color:var(--sm-blue);font-size:17px;}
         .section-heading h3{font-size:18px;font-weight:800;}
         .section-subtitle{font-size:13px;color:#9299a6;margin-bottom:23px;}
 
@@ -324,7 +324,7 @@
         .steps{display:flex;align-items:center;margin:22px 0 27px;}
         .step-number{
             width:34px;height:34px;border-radius:50%;
-            background:#bd171d;color:white;
+            background:var(--sm-blue);color:white;
             display:flex;align-items:center;justify-content:center;
             font-size:13px;font-weight:800;
         }
@@ -339,7 +339,7 @@
             display:block;font-size:13px;font-weight:700;margin-bottom:8px;
         }
 
-        .form-group label span{color:#bd171d;}
+        .form-group label span{color:var(--sm-blue);}
 
         .form-group input,.form-group select,.form-group textarea{
             width:100%;border:1px solid #dfe3e9;
@@ -349,15 +349,15 @@
 
         .form-group input:focus,.form-group textarea:focus,
         .form-group select:focus{
-            border-color:#bd171d;
-            box-shadow:0 0 0 3px rgba(189,23,29,.08);
+            border-color:var(--sm-blue);
+            box-shadow:0 0 0 3px rgba(21,91,201,.08);
         }
 
         .form-group textarea{min-height:95px;resize:vertical;}
 
         .btn-main{
             display:flex;justify-content:center;align-items:center;
-            gap:10px;width:100%;background:#bd171d;
+            gap:10px;width:100%;background:var(--sm-blue);
             color:white;border:none;border-radius:9px;
             padding:14px;font-size:14px;font-weight:700;
             cursor:pointer;transition:.2s;
@@ -378,7 +378,7 @@
             font-size:12px;font-weight:700;white-space:nowrap;
         }
 
-        .see-all:hover{border-color:#bd171d;color:#bd171d;}
+        .see-all:hover{border-color:var(--sm-blue);color:var(--sm-blue);}
 
         .empty-state{
             background:white;border:1px dashed #d9dde5;
@@ -386,8 +386,8 @@
         }
 
         .empty-icon{
-            width:75px;height:75px;background:#fde7e8;
-            color:#bd171d;display:flex;align-items:center;
+            width:75px;height:75px;background:#e2eeff;
+            color:var(--sm-blue);display:flex;align-items:center;
             justify-content:center;border-radius:50%;
             margin:0 auto 18px;font-size:28px;
         }
@@ -420,7 +420,7 @@
         }
 
         .news-header p{color:#9299a6;font-size:13px;}
-        .news-header a{color:#bd171d;font-size:13px;font-weight:700;}
+        .news-header a{color:var(--sm-blue);font-size:13px;font-weight:700;}
 
         .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
 
@@ -440,7 +440,7 @@
         }
 
         .news-no-image{
-            height:180px;background:#fde7e8;color:#bd171d;
+            height:180px;background:#e2eeff;color:var(--sm-blue);
             display:flex;align-items:center;justify-content:center;
             font-weight:800;
         }
@@ -448,8 +448,8 @@
         .news-content{padding:18px;}
 
         .news-category{
-            display:inline-block;background:#fde7e8;
-            color:#bd171d;padding:6px 11px;
+            display:inline-block;background:#e2eeff;
+            color:var(--sm-blue);padding:6px 11px;
             border-radius:20px;font-size:11px;font-weight:700;
         }
 
@@ -459,7 +459,7 @@
         }
 
         .news-date{color:#9299a6;font-size:12px;margin-bottom:13px;}
-        .news-link{color:#bd171d;font-size:13px;font-weight:700;}
+        .news-link{color:var(--sm-blue);font-size:13px;font-weight:700;}
 
         .news-empty{
             padding:35px;text-align:center;
@@ -574,6 +574,8 @@
 
         <a href="#berita">Berita</a>
 
+        <a href="#lokasi">Lokasi</a>
+
         <!-- NOTIFIKASI LONCENG -->
         <div class="notification-wrapper">
 
@@ -611,7 +613,7 @@
 
                             <h4>
                                 <i class="fa-solid fa-message"
-                                   style="color:#bd171d;margin-right:5px;"></i>
+                                   style="color:var(--sm-blue);margin-right:5px;"></i>
 
                                 {{ $notification->data['title'] ?? 'Notifikasi Pengaduan' }}
                             </h4>
@@ -925,7 +927,7 @@
 
             <div>
                 <h2>
-                    <i class="fa-solid fa-newspaper" style="color:#bd171d;"></i>
+                    <i class="fa-solid fa-newspaper" style="color:var(--sm-blue);"></i>
                     Berita Terbaru
                 </h2>
 
@@ -1009,7 +1011,7 @@
             <div class="news-empty">
 
                 <i class="fa-solid fa-newspaper"
-                   style="font-size:35px;color:#bd171d;margin-bottom:12px;">
+                   style="font-size:35px;color:var(--sm-blue);margin-bottom:12px;">
                 </i>
 
                 <p>Berita terbaru belum tersedia saat ini.</p>
@@ -1017,7 +1019,7 @@
                 <a href="https://www.suaramerdeka.com/"
                    target="_blank"
                    rel="noopener noreferrer"
-                   style="color:#bd171d;font-weight:700;display:inline-block;margin-top:12px;">
+                   style="color:var(--sm-blue);font-weight:700;display:inline-block;margin-top:12px;">
 
                     Kunjungi Website Suara Merdeka
 
@@ -1028,6 +1030,14 @@
         @endif
 
     </div>
+
+</section>
+
+
+<!-- LOKASI KANTOR (PETA) -->
+<section class="container" id="lokasi" style="padding-top:0;">
+
+    @include('partials.peta-kantor')
 
 </section>
 

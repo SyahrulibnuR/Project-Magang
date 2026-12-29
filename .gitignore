@@ -17,3 +17,6 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+/vite.config.js.timestamp-*.mjs
+.env.*
+!.env.example

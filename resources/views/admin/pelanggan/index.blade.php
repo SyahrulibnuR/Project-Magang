@@ -483,7 +483,7 @@
             Data Pelanggan
         </a>
 
-        <a href="#">
+        <a href="{{ route('admin.laporan.index') }}">
             <i class="fa-solid fa-chart-line"></i>
             Laporan
         </a>

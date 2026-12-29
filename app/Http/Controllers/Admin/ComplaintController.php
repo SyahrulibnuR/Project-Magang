@@ -7,6 +7,7 @@ use App\Models\Pengaduan;
 use App\Notifications\PengaduanDitanggapi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class ComplaintController extends Controller
 {
@@ -55,7 +56,7 @@ class ComplaintController extends Controller
     // Menampilkan detail pengaduan
     public function show(Pengaduan $complaint)
     {
-        $complaint->load(['user', 'responder']);
+        $complaint->load(['user', 'responder', 'lampiran']);
 
         return view('admin.complaints.show', compact('complaint'));
     }
@@ -104,6 +105,9 @@ class ComplaintController extends Controller
     // Menghapus pengaduan
     public function destroy(Pengaduan $complaint)
     {
+        // Hapus folder lampiran milik pengaduan ini dari penyimpanan
+        Storage::disk('local')->deleteDirectory("lampiran/{$complaint->id}");
+
         $complaint->delete();
 
         return redirect()

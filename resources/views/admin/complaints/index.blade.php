@@ -518,7 +518,7 @@
             Data Pelanggan
         </a>
 
-        <a href="#" title="Menu belum tersedia">
+        <a href="{{ route('admin.laporan.index') }}">
             <i class="fa-solid fa-chart-line"></i>
             Laporan
         </a>
