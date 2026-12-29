@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('lampiran', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(\App\Models\Pengaduan::class)->constrained()->cascadeOnDelete();
+            $table->foreignId('pengaduan_id')->constrained('pengaduan')->cascadeOnDelete();
             $table->string('nama_asli');
             $table->string('path_file');
             $table->string('tipe_mime', 100);
