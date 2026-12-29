@@ -11,6 +11,19 @@ class PasswordUpdateTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_short_or_unconfirmed_password_does_not_replace_the_hash(): void
+    {
+        $user = User::factory()->create();
+        foreach ([['short', 'short'], ['new-password', 'mismatch']] as [$new, $confirmation]) {
+            $this->actingAs($user)->put('/password', [
+                'current_password' => 'password',
+                'password' => $new,
+                'password_confirmation' => $confirmation,
+            ])->assertSessionHasErrorsIn('updatePassword', 'password');
+            $this->assertSame($user->password, $user->fresh()->password);
+        }
+    }
+
     public function test_password_can_be_updated(): void
     {
         $user = User::factory()->create();

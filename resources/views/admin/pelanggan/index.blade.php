@@ -489,15 +489,6 @@
         </a>
     </nav>
 
-    <div class="menu-title" style="margin-top:25px;">PREFERENSI</div>
-
-    <nav class="menu">
-        <a href="#">
-            <i class="fa-solid fa-gear"></i>
-            Pengaturan
-        </a>
-    </nav>
-
     <div class="sidebar-bottom">
 
         <div class="admin-card">

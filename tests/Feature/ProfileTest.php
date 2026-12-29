@@ -10,6 +10,30 @@ class ProfileTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_guests_cannot_view_or_update_profiles(): void
+    {
+        $this->get('/profile')->assertRedirect(route('login'));
+        $this->patch('/profile')->assertRedirect(route('login'));
+        $this->put('/password')->assertRedirect(route('login'));
+    }
+
+    public function test_profile_validates_and_updates_only_the_signed_in_account(): void
+    {
+        $user = User::factory()->create();
+        $other = User::factory()->create();
+        $this->actingAs($user)->patch('/profile', ['name' => ' ', 'email' => $other->email])
+            ->assertSessionHasErrors(['name', 'email']);
+        $this->patch('/profile', ['name' => 'Valid', 'email' => 'invalid'])
+            ->assertSessionHasErrors('email');
+        $this->assertSame($user->email, $user->fresh()->email);
+        $this->patch('/profile', [
+            'id' => $other->id, 'role' => 'admin', 'name' => 'Nama Baru', 'email' => 'Baru@Example.com',
+        ])->assertSessionHasNoErrors();
+        $this->assertSame('baru@example.com', $user->fresh()->email);
+        $this->assertSame($user->fresh()->role, $user->role ?? 'user');
+        $this->assertSame($other->email, $other->fresh()->email);
+    }
+
     public function test_profile_page_is_displayed(): void
     {
         $user = User::factory()->create();

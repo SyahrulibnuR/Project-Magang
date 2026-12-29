@@ -36,13 +36,13 @@
         }
 
         .brand {
-            color: #bd171d;
+            color: #155bc9;
             font-size: 19px;
             font-weight: 800;
         }
 
         .back {
-            color: #bd171d;
+            color: #155bc9;
             font-size: 13px;
             font-weight: 700;
         }
@@ -64,13 +64,14 @@
         }
 
         .heading p {
-            color: #9299a6;
+            color: #53657d;
             font-size: 14px;
             line-height: 1.7;
         }
 
         .profile-header {
-            background: linear-gradient(115deg, #bd171d, #921117);
+            overflow-wrap: anywhere;
+            background: linear-gradient(115deg, #155bc9, #123b60);
             color: white;
             padding: 28px;
             border-radius: 15px;
@@ -125,7 +126,7 @@
         }
 
         .card-header p {
-            color: #9299a6;
+            color: #53657d;
             font-size: 12px;
             line-height: 1.6;
         }
@@ -153,13 +154,13 @@
         }
 
         .form-group input:focus {
-            border-color: #bd171d;
-            box-shadow: 0 0 0 3px rgba(189,23,29,.08);
+            border-color: #155bc9;
+            box-shadow: 0 0 0 3px rgba(21,91,201,.08);
         }
 
         .form-group small {
             display: block;
-            color: #9299a6;
+            color: #53657d;
             margin-top: 7px;
             font-size: 11px;
         }
@@ -183,12 +184,12 @@
         }
 
         .btn-main {
-            background: #bd171d;
+            background: #155bc9;
             color: white;
         }
 
         .btn-main:hover {
-            background: #9f1117;
+            background: #12429d;
         }
 
         .success {
@@ -213,7 +214,7 @@
         .verification button {
             border: none;
             background: transparent;
-            color: #bd171d;
+            color: #155bc9;
             font-weight: 700;
             cursor: pointer;
         }
@@ -278,7 +279,7 @@
 
 @php
     $nama = $user->name ?? 'Pengguna';
-    $inisial = strtoupper(substr($nama, 0, 1));
+    $inisial = mb_strtoupper(mb_substr($nama, 0, 1));
 @endphp
 
 <header class="navbar">
@@ -307,13 +308,13 @@
     </section>
 
     @if(session('status') === 'profile-updated')
-        <div class="success">
+        <div class="success" role="status">
             Informasi profil berhasil diperbarui.
         </div>
     @endif
 
     @if(session('status') === 'password-updated')
-        <div class="success">
+        <div class="success" role="status">
             Password berhasil diperbarui.
         </div>
     @endif
@@ -326,7 +327,7 @@
             <p>Perbarui nama dan alamat email akun kamu.</p>
         </div>
 
-        <form method="POST" action="{{ route('profile.update') }}">
+        <form id="profile-update" method="POST" action="{{ route('profile.update') }}">
             @csrf
             @method('PATCH')
 
@@ -336,12 +337,14 @@
                     type="text"
                     id="name"
                     name="name"
+                    autocomplete="name"
+                    maxlength="255"
                     value="{{ old('name', $user->name) }}"
                     required
                 >
 
                 @error('name')
-                    <div class="error">{{ $message }}</div>
+                    <div class="error" role="alert">{{ $message }}</div>
                 @enderror
             </div>
 
@@ -351,14 +354,21 @@
                     type="email"
                     id="email"
                     name="email"
+                    autocomplete="email"
+                    maxlength="255"
                     value="{{ old('email', $user->email) }}"
                     required
                 >
 
                 @error('email')
-                    <div class="error">{{ $message }}</div>
+                    <div class="error" role="alert">{{ $message }}</div>
                 @enderror
             </div>
+
+            <button type="submit" class="btn btn-main">
+                Simpan Perubahan
+            </button>
+        </form>
 
             @if ($user instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && !$user->hasVerifiedEmail())
                 <div class="verification">
@@ -371,11 +381,6 @@
                 </div>
             @endif
 
-            <button type="submit" class="btn btn-main">
-                Simpan Perubahan
-            </button>
-        </form>
-
     </section>
 
     <!-- UBAH PASSWORD -->
@@ -383,7 +388,7 @@
 
         <div class="card-header">
             <h3>Keamanan Akun</h3>
-            <p>Gunakan password yang kuat untuk melindungi akun kamu.</p>
+            <p>Masukkan password saat ini, lalu buat password baru minimal 8 karakter dan ulangi untuk konfirmasi.</p>
         </div>
 
         <form method="POST" action="{{ route('password.update') }}">
@@ -401,7 +406,7 @@
                 >
 
                 @if($errors->updatePassword->has('current_password'))
-                    <div class="error">
+                    <div class="error" role="alert">
                         {{ $errors->updatePassword->first('current_password') }}
                     </div>
                 @endif
@@ -413,12 +418,13 @@
                     type="password"
                     id="password"
                     name="password"
+                    minlength="8"
                     autocomplete="new-password"
                     required
                 >
 
                 @if($errors->updatePassword->has('password'))
-                    <div class="error">
+                    <div class="error" role="alert">
                         {{ $errors->updatePassword->first('password') }}
                     </div>
                 @endif
@@ -430,12 +436,13 @@
                     type="password"
                     id="password_confirmation"
                     name="password_confirmation"
+                    minlength="8"
                     autocomplete="new-password"
                     required
                 >
 
                 @if($errors->updatePassword->has('password_confirmation'))
-                    <div class="error">
+                    <div class="error" role="alert">
                         {{ $errors->updatePassword->first('password_confirmation') }}
                     </div>
                 @endif

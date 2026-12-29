@@ -56,6 +56,10 @@
             font-weight:800;
         }
         .user-info span{font-size:13px;font-weight:600;}
+        .user-info{color:var(--sm-blue);}
+        .user-info strong{display:block;max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .user-info small{display:block;font-size:12px;}
+        .user-info:hover small{text-decoration:underline;}
 
         .btn-logout{
             border:none;background:var(--sm-blue);color:white;
@@ -650,7 +654,10 @@
             }
 
             .nav-menu.show{display:flex;}
-            .nav-actions{display:none;}
+            .nav-actions{margin-left:auto;margin-right:14px;}
+            .nav-actions form,.user-info strong{display:none;}
+            .user-info{margin:0;}
+            @media(max-width:480px){.user-info span{display:none;}}
 
             .hero-content{grid-template-columns:1fr;gap:35px;}
             .hero h1{font-size:38px;}
@@ -721,8 +728,6 @@
         <a href="#statistik">Statistik</a>
 
         <a href="#informasi">Informasi</a>
-
-        <a href="#panduan">Panduan</a>
 
         <a href="#berita">Berita</a>
 
@@ -843,14 +848,10 @@
 
     <div class="nav-actions">
 
-        <div class="user-info">
+        <a href="{{ route('profile.edit') }}" class="user-info" aria-label="Profil Saya" title="Profil Saya">
             <div class="avatar">{{ $inisial }}</div>
-            <span>{{ $nama }}</span>
-        </div>
-        <a href="{{ route('profile.edit') }}"
-   style="color:#bd171d; font-size:13px; font-weight:700;">
-    Profil Saya
-</a>
+            <span><strong>{{ $nama }}</strong><small>Profil Saya</small></span>
+        </a>
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
@@ -983,34 +984,6 @@
     </div>
 
 </section>
-
-
-    <!-- PANDUAN -->
-    <section class="guide-card" id="panduan">
-
-        <div class="guide-left">
-
-            <div class="guide-icon">
-                <i class="fa-solid fa-book-open"></i>
-            </div>
-
-            <div class="guide-text">
-                <h3>Buku Panduan SM Customer Care</h3>
-
-                <p>
-                    Pelajari cara membuat pengaduan dan memantau
-                    proses penanganan laporan Anda.
-                </p>
-            </div>
-
-        </div>
-
-        <a href="#informasi" class="btn-outline">
-            Baca Panduan
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-    </section>
 
 
     <!-- CONTENT GRID -->

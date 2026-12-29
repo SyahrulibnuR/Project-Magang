@@ -15,7 +15,7 @@
         }
 
         body {
-            background: #f5f6fa;
+            background: #f0f7ff;
             color: #263247;
         }
 
@@ -29,13 +29,13 @@
         }
 
         .brand {
-            color: #bd1720;
+            color: #126bb5;
             font-size: 22px;
             font-weight: bold;
         }
 
         .back {
-            color: #bd1720;
+            color: #126bb5;
             text-decoration: none;
             font-weight: bold;
         }
@@ -52,12 +52,12 @@
         }
 
         .heading h1 {
-            color: #b5121b;
+            color: #123b60;
             margin-bottom: 10px;
         }
 
         .heading p {
-            color: #718096;
+            color: #506680;
             line-height: 1.6;
         }
 
@@ -83,19 +83,19 @@
         .search-form input {
             flex: 1;
             padding: 15px;
-            border: 1px solid #ddd;
+            border: 1px solid #b6cee5;
             border-radius: 8px;
             font-size: 15px;
             outline: none;
         }
 
         .search-form input:focus {
-            border-color: #bd1720;
+            border-color: #126bb5;
         }
 
         .search-form button {
             border: none;
-            background: #bd1720;
+            background: #126bb5;
             color: white;
             padding: 0 25px;
             border-radius: 8px;
@@ -104,13 +104,13 @@
         }
 
         .search-form button:hover {
-            background: #970f17;
+            background: #0d528e;
         }
 
         .not-found {
             padding: 20px;
-            background: #fff2f2;
-            color: #a71920;
+            background: #e6f1ff;
+            color: #123b60;
             border-radius: 10px;
             line-height: 1.6;
         }
@@ -121,8 +121,8 @@
         }
 
         .ticket {
-            background: #fff5f5;
-            border: 1px dashed #bd1720;
+            background: #f0f7ff;
+            border: 1px dashed #126bb5;
             padding: 18px;
             border-radius: 10px;
             margin-bottom: 25px;
@@ -133,7 +133,7 @@
         }
 
         .ticket h2 {
-            color: #bd1720;
+            color: #126bb5;
             margin-top: 7px;
             font-size: 21px;
         }
